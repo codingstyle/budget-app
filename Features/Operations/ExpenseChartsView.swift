@@ -19,18 +19,12 @@ struct ExpenseChartsView: View {
                     VStack(alignment: .leading, spacing: SpacingTokens.md) {
                         Text("Évolution des dépenses")
                             .font(.headline)
-                        Text("12 mois jusqu’à \(monthYear.title)")
-                            .font(.caption)
-                            .foregroundStyle(ColorTokens.secondaryText)
                         ExpenseHistogramChart(points: monthlyPoints)
                             .frame(minHeight: 240)
                     }
-                    VStack(alignment: .leading, spacing: SpacingTokens.md) {
+                    VStack(alignment: .leading, spacing: SpacingTokens.xxl) {
                         Text("Répartition du mois")
                             .font(.headline)
-                        Text(breakdownSubtitle)
-                            .font(.caption)
-                            .foregroundStyle(ColorTokens.secondaryText)
                         if slices.isEmpty {
                             Text("Aucune dépense à répartir pour ce mois.")
                                 .foregroundStyle(ColorTokens.secondaryText)
@@ -53,13 +47,9 @@ struct ExpenseChartsView: View {
     }
 
     private var slices: [ExpenseBreakdownSlice] {
-        ExpenseChartsCalculator.breakdown(in: monthOperations, selectedTag: selectedTag)
-    }
-
-    private var breakdownSubtitle: String {
         if let selectedTag {
-            return "Par autres étiquettes des dépenses « \(selectedTag.label) » — \(monthYear.title)"
+            return ExpenseChartsCalculator.transactionBreakdown(in: monthOperations, tag: selectedTag)
         }
-        return "Par étiquette parente — \(monthYear.title)"
+        return ExpenseChartsCalculator.breakdown(in: monthOperations, selectedTag: nil)
     }
 }

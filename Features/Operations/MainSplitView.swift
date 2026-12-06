@@ -5,6 +5,7 @@ struct MainSplitView: View {
     @Environment(AppSession.self) private var session
     @State private var importViewModel = ImportCoordinatorViewModel()
     @State private var isRulesInspectorPresented = false
+    @FocusState private var isSearchFocused: Bool
 
     var body: some View {
         @Bindable var session = session
@@ -19,9 +20,10 @@ struct MainSplitView: View {
             RulesInspectorView()
                 .inspectorColumnWidth(min: 220, ideal: 280, max: 400)
         }
+        .simultaneousGesture(TapGesture().onEnded { isSearchFocused = false })
         .toolbar {
             ToolbarItem(placement: .principal) {
-                OperationsSearchField(text: $session.operationSearchText)
+                OperationsSearchField(text: $session.operationSearchText, isFocused: $isSearchFocused)
             }
             ToolbarItemGroup(placement: .primaryAction) {
                 Button("Règles", systemImage: "sidebar.trailing") {

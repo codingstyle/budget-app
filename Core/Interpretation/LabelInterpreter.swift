@@ -15,12 +15,15 @@ enum LabelInterpreter {
         ("COMMISSIONS", .bankFee)
     ]
 
-    static func parse(originalLabel: String, effectDate _: Date) -> ParsedLabel {
-        heuristicParse(originalLabel: originalLabel)
+    static func parse(originalLabel: String, effectDate _: Date, amount: Decimal? = nil) -> ParsedLabel {
+        heuristicParse(originalLabel: originalLabel, amount: amount)
     }
 
-    static func heuristicParse(originalLabel: String) -> ParsedLabel {
+    static func heuristicParse(originalLabel: String, amount: Decimal? = nil) -> ParsedLabel {
         let normalized = LabelNormalizer.normalize(originalLabel)
+        if LCLLabelParser.matches(normalized) {
+            return LCLLabelParser.parse(normalized: normalized, originalLabel: originalLabel, amount: amount)
+        }
         let payment = detectPaymentType(in: normalized)
         let remainder = stripPrefix(normalized)
         let parts = remainder

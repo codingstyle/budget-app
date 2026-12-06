@@ -10,6 +10,9 @@ enum LabelNormalizer {
 
     static func learningKey(from originalLabel: String) -> String {
         var key = normalize(originalLabel)
+        if LCLLabelParser.matches(key) {
+            return LCLLabelParser.learningKey(from: key)
+        }
         key = key.replacingOccurrences(
             of: #"DU\s+(?:\d{2}[/-]\d{2}[/-]\d{2,4}|\d{6})(?:\s+\d{1,2}H\d{2})?(?:\s+A\s+[^-]+)?"#,
             with: "",

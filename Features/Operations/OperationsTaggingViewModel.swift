@@ -15,4 +15,11 @@ final class OperationsTaggingViewModel {
         }
         try? context.save()
     }
+
+    func removeTags(from operations: [Operation], in context: ModelContext) {
+        for operation in operations {
+            operation.tags = []
+        }
+        try? context.save()
+    }
 }

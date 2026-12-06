@@ -6,4 +6,5 @@ struct ExpenseBreakdownSlice: Identifiable, Hashable {
     let colorHex: String
     let symbolName: String
     let amount: Decimal
+    var detail: String = ""
 }

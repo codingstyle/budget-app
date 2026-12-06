@@ -7,6 +7,7 @@ struct TagTreeOutline: View {
     let onSelect: (Tag) -> Void
     let onEdit: (Tag) -> Void
     let onAddChild: (Tag) -> Void
+    let onDelete: (Tag) -> Void
     @State private var isExpanded = true
 
     var body: some View {
@@ -18,7 +19,8 @@ struct TagTreeOutline: View {
                         selectedID: selectedID,
                         onSelect: onSelect,
                         onEdit: onEdit,
-                        onAddChild: onAddChild
+                        onAddChild: onAddChild,
+                        onDelete: onDelete
                     )
                 }
                 .padding(.leading, SpacingTokens.lg)
@@ -28,7 +30,8 @@ struct TagTreeOutline: View {
                     isSelected: selectedID == node.tag.persistentModelID,
                     onSelect: onSelect,
                     onEdit: onEdit,
-                    onAddChild: onAddChild
+                    onAddChild: onAddChild,
+                        onDelete: onDelete
                 )
             }
         } else {
@@ -37,7 +40,8 @@ struct TagTreeOutline: View {
                 isSelected: selectedID == node.tag.persistentModelID,
                 onSelect: onSelect,
                 onEdit: onEdit,
-                onAddChild: onAddChild
+                onAddChild: onAddChild,
+                        onDelete: onDelete
             )
         }
     }

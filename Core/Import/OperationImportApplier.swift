@@ -32,7 +32,8 @@ enum OperationImportApplier {
             } else {
                 let parsed = LabelInterpreter.parse(
                     originalLabel: row.originalLabel,
-                    effectDate: row.effectDate
+                    effectDate: row.effectDate,
+                    amount: row.amount
                 )
                 let operation = Operation(
                     effectDate: row.effectDate,
@@ -72,7 +73,7 @@ enum OperationImportApplier {
             }
         }
 
-        if let balance = payload.balance {
+        if let balance = payload.balance, isNewerThanKnownBalance(payload.balanceDate, account: account) {
             account.lastKnownBalance = balance
             account.lastKnownBalanceDate = payload.balanceDate
         }
@@ -88,6 +89,12 @@ enum OperationImportApplier {
         LabelRuleEngine.applyAll(in: context)
         onProgress?("Import terminé", 1)
         return OperationImportSummary(insertedCount: inserted, skippedCount: skipped)
+    }
+
+    private static func isNewerThanKnownBalance(_ date: Date?, account: BankAccount) -> Bool {
+        guard let known = account.lastKnownBalanceDate else { return true }
+        guard let date else { return false }
+        return date >= known
     }
 
     private static func shouldReport(index: Int, total: Int) -> Bool {

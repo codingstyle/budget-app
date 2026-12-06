@@ -22,19 +22,22 @@ struct OperationsFilterBar: View {
                         .accessibilityValue(accessibilityValue(for: balance))
                 }
                 HStack(spacing: SpacingTokens.lg) {
-                    sumText(totals.debit, isCredit: false, label: "Débits")
-                    sumText(totals.credit, isCredit: true, label: "Crédits")
+                    sumText(totals.debit, color: ColorTokens.debit, label: "Débits")
+                    sumText(totals.credit, color: ColorTokens.credit, label: "Crédits")
+                    if totals.savings != 0 {
+                        sumText(totals.savings, color: ColorTokens.savings, label: "Épargne")
+                    }
                 }
             }
         }
     }
 
-    private func sumText(_ amount: Decimal, isCredit: Bool, label: String) -> some View {
+    private func sumText(_ amount: Decimal, color: Color, label: String) -> some View {
         Text(EuroFormat.displayString(from: amount, masked: masksAmounts))
             .font(.title3)
             .fontWeight(.medium)
             .monospacedDigit()
-            .foregroundStyle(isCredit ? ColorTokens.credit : ColorTokens.debit)
+            .foregroundStyle(color)
             .accessibilityLabel(label)
             .accessibilityValue(accessibilityValue(for: amount))
     }

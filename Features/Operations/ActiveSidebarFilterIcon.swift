@@ -13,6 +13,9 @@ struct ActiveSidebarFilterIcon: View {
             DSTagGlyph(symbolName: tag.symbolName, colorHex: tag.colorHex)
         case .enseigne(let enseigne):
             DSEnseigneLogo(imageData: enseigne.logoData, size: 20)
+        case .unclassified:
+            Image(systemName: "tray")
+                .foregroundStyle(.secondary)
         }
     }
 }

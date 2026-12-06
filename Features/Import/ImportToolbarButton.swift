@@ -9,10 +9,10 @@ struct ImportToolbarButton: View {
     @Bindable var viewModel: ImportCoordinatorViewModel
 
     var body: some View {
-        Button("Importer Excel", systemImage: "square.and.arrow.down", action: viewModel.presentImporter)
+        Button("Importer un relevé", systemImage: "square.and.arrow.down", action: viewModel.presentImporter)
             .fileImporter(
                 isPresented: $viewModel.isImporterPresented,
-                allowedContentTypes: spreadsheetTypes,
+                allowedContentTypes: statementTypes,
                 allowsMultipleSelection: false,
                 onCompletion: handleImportResult
             )
@@ -52,8 +52,8 @@ struct ImportToolbarButton: View {
             }
     }
 
-    private var spreadsheetTypes: [UTType] {
-        var types: [UTType] = [.spreadsheet]
+    private var statementTypes: [UTType] {
+        var types: [UTType] = [.spreadsheet, .pdf]
         if let xlsx = UTType(filenameExtension: "xlsx") {
             types.append(xlsx)
         }

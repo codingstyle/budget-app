@@ -68,6 +68,21 @@ final class Operation {
         set { paymentTypeRaw = newValue.rawValue }
     }
 
+    var isSavings: Bool {
+        (tags ?? []).contains { tag in
+            var current: Tag? = tag
+            while let candidate = current {
+                if candidate.label.compare("Épargne", options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame {
+                    return true
+                }
+                current = candidate.parent
+            }
+            return false
+        }
+    }
+
+    var hasNoTag: Bool { (tags ?? []).isEmpty }
+
     var debit: Decimal? {
         amount < 0 ? -amount : nil
     }

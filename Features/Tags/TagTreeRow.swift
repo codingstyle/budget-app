@@ -7,6 +7,7 @@ struct TagTreeRow: View {
     let onSelect: (Tag) -> Void
     let onEdit: (Tag) -> Void
     let onAddChild: (Tag) -> Void
+    let onDelete: (Tag) -> Void
 
     var body: some View {
         Button {
@@ -33,6 +34,10 @@ struct TagTreeRow: View {
             }
             Button("Ajouter un sous-tag") {
                 onAddChild(tag)
+            }
+            Divider()
+            Button("Supprimer", systemImage: "trash", role: .destructive) {
+                onDelete(tag)
             }
         }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
