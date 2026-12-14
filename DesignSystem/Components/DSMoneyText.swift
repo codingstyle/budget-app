@@ -3,12 +3,13 @@ import SwiftUI
 struct DSMoneyText: View {
     let amount: Decimal?
     var isCredit: Bool = false
+    var isSavings: Bool = false
     @Environment(\.masksAmounts) private var masksAmounts
 
     var body: some View {
         Text(EuroFormat.displayString(from: amount, masked: masksAmounts))
             .monospacedDigit()
-            .foregroundStyle(amount == nil ? Color.clear : (isCredit ? ColorTokens.credit : ColorTokens.debit))
+            .foregroundStyle(amount == nil ? Color.clear : (isSavings ? ColorTokens.savings : (isCredit ? ColorTokens.credit : ColorTokens.debit)))
             .frame(maxWidth: .infinity, alignment: .trailing)
             .accessibilityValue(accessibilityValue)
     }

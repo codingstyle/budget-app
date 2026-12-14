@@ -67,7 +67,8 @@ enum CardStore {
         if lastFour.count != 4 {
             let parsed = LabelInterpreter.parse(
                 originalLabel: operation.originalLabel,
-                effectDate: operation.effectDate
+                effectDate: operation.effectDate,
+                amount: operation.amount
             )
             lastFour = normalizedLastFour(parsed.cardLastFour)
             if lastFour.count == 4 {

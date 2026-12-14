@@ -3,6 +3,7 @@ import Foundation
 enum BankBrand: String, CaseIterable, Identifiable, Sendable {
     case bnpParibas = "BNP Paribas"
     case creditAgricole = "Crédit Agricole"
+    case lcl = "LCL"
 
     var id: String { rawValue }
 
@@ -10,6 +11,7 @@ enum BankBrand: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .bnpParibas: "logo_bnp_paribas"
         case .creditAgricole: "logo_credit_agricole"
+        case .lcl: "logo_lcl"
         }
     }
 
@@ -22,6 +24,9 @@ enum BankBrand: String, CaseIterable, Identifiable, Sendable {
         }
         if normalized.contains("agricole") || normalized == "ca" || normalized.contains("credit agricole") {
             return .creditAgricole
+        }
+        if normalized == "lcl" || normalized.contains("credit lyonnais") {
+            return .lcl
         }
         return allCases.first { $0.rawValue.caseInsensitiveCompare(raw) == .orderedSame }
     }

@@ -37,6 +37,9 @@
 		27803B5D1549AB0C238919DD /* AccountDebugSceneBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09ABB6045477B32BAD6CE8A /* AccountDebugSceneBridge.swift */; };
 		2797C28C04968902B664A3C0 /* Tag+Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739AF53BA90ABCAAEDAEC02B /* Tag+Search.swift */; };
 		294921C2B816D5F06353676B /* CreditAgricoleImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D510389044D7667052EECA /* CreditAgricoleImporter.swift */; };
+		D1C1A0000000000000000007 /* LCLLabelParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C1A0000000000000000008 /* LCLLabelParser.swift */; };
+		D1C1A0000000000000000001 /* LCLImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C1A0000000000000000002 /* LCLImporter.swift */; };
+		D1C1A0000000000000000004 /* PDFTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C1A0000000000000000005 /* PDFTextExtractor.swift */; };
 		2AA2EACF5FD061BDC8AB3959 /* LabelRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837543435843068B6B9CA1CF /* LabelRule.swift */; };
 		2ED45743A1EBA757F3FF2418 /* DSEnseigneLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB621B0826360F8BCDAAA41 /* DSEnseigneLogo.swift */; };
 		2FB84DBA2ED37A01B335959D /* DSColorPaletteGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA26F6CF607EF493AE6B5C3E /* DSColorPaletteGrid.swift */; };
@@ -130,6 +133,7 @@
 		B2F586AA01556F2F3667F02E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6656F44F7F708643B71449 /* RootView.swift */; };
 		B6856E65BBC05BC983AF1C6F /* SFSymbolCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89352065121D699C4362B4D6 /* SFSymbolCatalog.swift */; };
 		B6F7BEF7FD41407DEFB11334 /* TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811D916D2A9B5B178ABF8263 /* TagEditorView.swift */; };
+		87CEA16A8DE3BCFD26C1D2B8 /* UnclassifiedSidebarRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE11039085A03C4F2A142A4 /* UnclassifiedSidebarRow.swift */; };
 		B8BDF414C64D01F9C85EF15B /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C9F53B4F7E28E8B1FFB383 /* Tag.swift */; };
 		BA35CFDA7480F0FC18ABC9A0 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B926106221ECFC19E2512F /* Card.swift */; };
 		BA541481DD5A5F8C15982AD8 /* ActiveSidebarFilterIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88B96B95316FC2FB154DC9DA /* ActiveSidebarFilterIcon.swift */; };
@@ -265,6 +269,7 @@
 		80F8E36FF421F8025B97269F /* BankStatementImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankStatementImporter.swift; sourceTree = "<group>"; };
 		8100C635DC012CD17DDDE2BC /* HouseholdSharingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdSharingService.swift; sourceTree = "<group>"; };
 		811D916D2A9B5B178ABF8263 /* TagEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagEditorView.swift; sourceTree = "<group>"; };
+		5EE11039085A03C4F2A142A4 /* UnclassifiedSidebarRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnclassifiedSidebarRow.swift; sourceTree = "<group>"; };
 		81AED5C3D15BB4B41E8204FC /* Image+Data.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Image+Data.swift"; sourceTree = "<group>"; };
 		837543435843068B6B9CA1CF /* LabelRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelRule.swift; sourceTree = "<group>"; };
 		83B44C5C76208617292EE3C0 /* ImageResizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageResizer.swift; sourceTree = "<group>"; };
@@ -286,6 +291,9 @@
 		9F1CE2B9C107EB4E0046F15D /* Enseigne.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enseigne.swift; sourceTree = "<group>"; };
 		A0D510389044D7667052EECA /* CreditAgricoleImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditAgricoleImporter.swift; sourceTree = "<group>"; };
 		A1F5D72976C59A0743635D80 /* LearningRulesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningRulesViewModel.swift; sourceTree = "<group>"; };
+		D1C1A0000000000000000008 /* LCLLabelParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LCLLabelParser.swift; sourceTree = "<group>"; };
+		D1C1A0000000000000000002 /* LCLImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LCLImporter.swift; sourceTree = "<group>"; };
+		D1C1A0000000000000000005 /* PDFTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextExtractor.swift; sourceTree = "<group>"; };
 		A29B9E36575839C4D3AC49D7 /* DecimalParsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecimalParsing.swift; sourceTree = "<group>"; };
 		A2D17F403B96ABC4D3AE10F7 /* SidebarTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarTabBar.swift; sourceTree = "<group>"; };
 		A49AF0D4133C61F4AAFF0F9C /* ImportFingerprint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFingerprint.swift; sourceTree = "<group>"; };
@@ -436,6 +444,8 @@
 			children = (
 				9D68B57BCBDA530C7ECA1ABE /* BNPParibas */,
 				6AFA5997BD554443502CB2F1 /* CreditAgricole */,
+				D1C1A0000000000000000003 /* LCL */,
+				D1C1A0000000000000000006 /* PDF */,
 				80F8E36FF421F8025B97269F /* BankStatementImporter.swift */,
 				CFE1CC2345DF9773C39B0E91 /* BIFFWorkbook.swift */,
 				B2CAC0EC38A7AB4B6B3A2870 /* CatalogTransferPayload.swift */,
@@ -560,6 +570,22 @@
 				A0D510389044D7667052EECA /* CreditAgricoleImporter.swift */,
 			);
 			path = CreditAgricole;
+			sourceTree = "<group>";
+		};
+		D1C1A0000000000000000003 /* LCL */ = {
+			isa = PBXGroup;
+			children = (
+				D1C1A0000000000000000002 /* LCLImporter.swift */,
+			);
+			path = LCL;
+			sourceTree = "<group>";
+		};
+		D1C1A0000000000000000006 /* PDF */ = {
+			isa = PBXGroup;
+			children = (
+				D1C1A0000000000000000005 /* PDFTextExtractor.swift */,
+			);
+			path = PDF;
 			sourceTree = "<group>";
 		};
 		705C8F98FC3BF27F04C0536D /* Enseignes */ = {
@@ -733,6 +759,7 @@
 			isa = PBXGroup;
 			children = (
 				811D916D2A9B5B178ABF8263 /* TagEditorView.swift */,
+				5EE11039085A03C4F2A142A4 /* UnclassifiedSidebarRow.swift */,
 				0E325E66085D0234E4AE80D8 /* TagEditorViewModel.swift */,
 				8C27579E49B9415D1979BCDB /* TagsSidebarView.swift */,
 				24280477068D82A326B51B60 /* TagTreeBranchGuide.swift */,
@@ -761,6 +788,7 @@
 			children = (
 				7475A09854C9CE9FD9D7CAF3 /* LabelInterpreter.swift */,
 				19E1351B3A1E572A4E20EBF3 /* LabelNormalizer.swift */,
+				D1C1A0000000000000000008 /* LCLLabelParser.swift */,
 				6246DC70DC0E6FC4EAD09FC9 /* ParsedLabel.swift */,
 			);
 			path = Interpretation;
@@ -925,6 +953,9 @@
 				EAEB0A5C1B2DD6FC3C102723 /* ColorTokens.swift in Sources */,
 				749CAE059CDFE731F254C2C3 /* CompoundFile.swift in Sources */,
 				294921C2B816D5F06353676B /* CreditAgricoleImporter.swift in Sources */,
+				D1C1A0000000000000000007 /* LCLLabelParser.swift in Sources */,
+				D1C1A0000000000000000001 /* LCLImporter.swift in Sources */,
+				D1C1A0000000000000000004 /* PDFTextExtractor.swift in Sources */,
 				59028626AB024E81EAC034A8 /* DSBankLogo.swift in Sources */,
 				8DFE7E025CDC67D79456437F /* DSCardLogo.swift in Sources */,
 				2FB84DBA2ED37A01B335959D /* DSColorPaletteGrid.swift in Sources */,
@@ -1035,6 +1066,7 @@
 				2797C28C04968902B664A3C0 /* Tag+Search.swift in Sources */,
 				B8BDF414C64D01F9C85EF15B /* Tag.swift in Sources */,
 				B6F7BEF7FD41407DEFB11334 /* TagEditorView.swift in Sources */,
+				87CEA16A8DE3BCFD26C1D2B8 /* UnclassifiedSidebarRow.swift in Sources */,
 				6706CA64513BA613FD5582E5 /* TagEditorViewModel.swift in Sources */,
 				BE6600AEF4A85365BCDF112A /* TagTreeBranchGuide.swift in Sources */,
 				AC4B1FCB0C321BE98B88C304 /* TagTreeNode.swift in Sources */,

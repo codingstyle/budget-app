@@ -17,6 +17,7 @@ struct SidebarTabBar: View {
                             selection == section ? ColorTokens.accent : Color.clear,
                             in: RoundedRectangle(cornerRadius: 6, style: .continuous)
                         )
+                        .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .help(section.title)

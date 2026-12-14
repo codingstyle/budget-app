@@ -5,6 +5,7 @@ enum ActiveSidebarFilter: Identifiable {
     case card(Card)
     case tag(Tag)
     case enseigne(Enseigne)
+    case unclassified
 
     var id: String {
         switch self {
@@ -16,6 +17,8 @@ enum ActiveSidebarFilter: Identifiable {
             "tag-\(tag.persistentModelID)"
         case .enseigne(let enseigne):
             "enseigne-\(enseigne.persistentModelID)"
+        case .unclassified:
+            "unclassified"
         }
     }
 
@@ -25,6 +28,7 @@ enum ActiveSidebarFilter: Identifiable {
         case .card: "Carte"
         case .tag: "Étiquette"
         case .enseigne: "Enseigne"
+        case .unclassified: "Filtre"
         }
     }
 
@@ -38,13 +42,15 @@ enum ActiveSidebarFilter: Identifiable {
             tag.label
         case .enseigne(let enseigne):
             enseigne.name
+        case .unclassified:
+            "À classer"
         }
     }
 
     var canClear: Bool {
         switch self {
         case .account: false
-        case .card, .tag, .enseigne: true
+        case .card, .tag, .enseigne, .unclassified: true
         }
     }
 }

@@ -16,6 +16,7 @@ struct OperationsWorkspaceView: View {
     @State private var isAddingRule = false
     @State private var ruleMatchText = ""
     @State private var creditForRefundLink: Operation?
+    @State private var tagTargetIDs: Set<PersistentIdentifier> = []
 
     var body: some View {
         @Bindable var session = session
@@ -42,6 +43,7 @@ struct OperationsWorkspaceView: View {
                         selection: $selectedOperationIDs,
                         onApplyTag: applyTag,
                         onCreateTag: presentTagCreator,
+                        onRemoveTag: removeTag,
                         onCreateRule: presentRuleCreator,
                         onAssociateRefund: presentRefundLink,
                         onUnlinkRefund: unlinkRefund
@@ -62,6 +64,7 @@ struct OperationsWorkspaceView: View {
         .onChange(of: session.monthYear, clearSelection)
         .onChange(of: session.selectedTagID, clearSelection)
         .onChange(of: session.selectedEnseigneID, clearSelection)
+        .onChange(of: session.showsUnclassifiedOnly, clearSelection)
         .onChange(of: session.operationSearchText, clearSelection)
         .sheet(isPresented: $isCreatingTag, content: newTagSheet)
         .sheet(isPresented: $isAddingRule, content: newRuleSheet)
@@ -98,6 +101,9 @@ struct OperationsWorkspaceView: View {
         if let selectedEnseigne {
             filters.append(.enseigne(selectedEnseigne))
         }
+        if session.showsUnclassifiedOnly {
+            filters.append(.unclassified)
+        }
         return filters
     }
 
@@ -106,7 +112,7 @@ struct OperationsWorkspaceView: View {
             guard matchesPersistentFilters(operation) else { return false }
             let search = session.operationSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
             if search.isEmpty {
-                return session.monthYear.contains(operation.effectDate)
+                return session.showsUnclassifiedOnly || session.monthYear.contains(operation.effectDate)
             }
             return operation.matchesSearch(search)
         }
@@ -138,6 +144,9 @@ struct OperationsWorkspaceView: View {
                 return false
             }
         }
+        if session.showsUnclassifiedOnly, operation.hasNoTag == false {
+            return false
+        }
         if let tagID = session.selectedTagID {
             let matchingIDs = Set(tags.first { $0.persistentModelID == tagID }?.descendantIDs ?? [tagID])
             return operation.tags?.contains { matchingIDs.contains($0.persistentModelID) } == true
@@ -165,19 +174,21 @@ struct OperationsWorkspaceView: View {
         if isSearching {
             return "Aucune opération ne correspond à « \(session.operationSearchText.trimmingCharacters(in: .whitespacesAndNewlines)) »."
         }
-        return "Importez un export Excel BNP Paribas ou changez de période."
+        return "Importez un relevé ou changez de période."
     }
 
-    private func selectedOperations() -> [Operation] {
-        let ids = selectedOperationIDs
-        return displayedOperations.filter { ids.contains($0.persistentModelID) }
+    private func applyTag(_ tag: Tag, to ids: Set<PersistentIdentifier>) {
+        let targets = operations.filter { ids.contains($0.persistentModelID) }
+        taggingViewModel.apply(tag, to: targets, in: modelContext)
     }
 
-    private func applyTag(_ tag: Tag) {
-        taggingViewModel.apply(tag, to: selectedOperations(), in: modelContext)
+    private func removeTag(from ids: Set<PersistentIdentifier>) {
+        let targets = operations.filter { ids.contains($0.persistentModelID) }
+        taggingViewModel.removeTags(from: targets, in: modelContext)
     }
 
-    private func presentTagCreator() {
+    private func presentTagCreator(for ids: Set<PersistentIdentifier>) {
+        tagTargetIDs = ids
         isCreatingTag = true
     }
 
@@ -191,6 +202,8 @@ struct OperationsWorkspaceView: View {
             session.selectedTagID = nil
         case .enseigne:
             session.selectedEnseigneID = nil
+        case .unclassified:
+            session.showsUnclassifiedOnly = false
         }
     }
 
@@ -220,7 +233,7 @@ struct OperationsWorkspaceView: View {
                     tag: nil,
                     household: household,
                     availableTags: tags,
-                    onSaved: applyTag
+                    onSaved: { applyTag($0, to: tagTargetIDs) }
                 )
             }
         }

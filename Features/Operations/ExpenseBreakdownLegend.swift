@@ -9,8 +9,15 @@ struct ExpenseBreakdownLegend: View {
             ForEach(slices) { slice in
                 HStack(spacing: SpacingTokens.sm) {
                     DSTagGlyph(symbolName: slice.symbolName, colorHex: slice.colorHex)
-                    Text(slice.label)
-                        .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(slice.label)
+                            .lineLimit(1)
+                        if slice.detail.isEmpty == false {
+                            Text(slice.detail)
+                                .font(.caption)
+                                .foregroundStyle(ColorTokens.secondaryText)
+                        }
+                    }
                     Spacer(minLength: SpacingTokens.sm)
                     Text(EuroFormat.displayString(from: slice.amount, masked: masksAmounts))
                         .monospacedDigit()

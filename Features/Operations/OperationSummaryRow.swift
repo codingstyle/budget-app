@@ -20,7 +20,7 @@ struct OperationSummaryRow: View {
                     .lineLimit(2)
             }
             Spacer(minLength: SpacingTokens.sm)
-            DSMoneyText(amount: operation.debit ?? operation.credit, isCredit: operation.isCredit)
+            DSMoneyText(amount: operation.debit ?? operation.credit, isCredit: operation.isCredit, isSavings: operation.isSavings)
                 .frame(width: 90)
         }
         .accessibilityElement(children: .combine)

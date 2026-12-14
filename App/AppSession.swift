@@ -10,6 +10,7 @@ final class AppSession {
     var selectedEnseigneID: PersistentIdentifier?
     var monthYear: MonthYear = .current
     var operationSearchText = ""
+    var showsUnclassifiedOnly = false
     var operationsDisplayStyle: OperationsDisplayStyle = .list
     var masksAmounts = UserDefaults.standard.bool(forKey: "masksAmounts") {
         didSet {

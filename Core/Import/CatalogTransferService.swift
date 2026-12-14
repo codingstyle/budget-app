@@ -24,6 +24,7 @@ enum CatalogTransferService {
         importEnseignes(payload.enseignes, into: household, in: context)
         importRules(payload.rules, into: household, in: context)
         try context.save()
+        LabelRuleEngine.applyAll(in: context)
     }
 
     @MainActor

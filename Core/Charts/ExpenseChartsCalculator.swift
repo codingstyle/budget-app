@@ -11,7 +11,7 @@ enum ExpenseChartsCalculator {
     static func monthlyExpenses(in operations: [Operation], ending monthYear: MonthYear) -> [ExpenseMonthPoint] {
         monthYear.trailingTwelveMonths.map { month in
             let amount = operations
-                .filter { month.contains($0.effectDate) && $0.isDebit }
+                .filter { month.contains($0.effectDate) && $0.isDebit && $0.isSavings == false }
                 .reduce(Decimal.zero) { $0 + ($1.debit ?? 0) }
             return ExpenseMonthPoint(monthYear: month, amount: amount)
         }
@@ -20,7 +20,7 @@ enum ExpenseChartsCalculator {
     @MainActor
     static func breakdown(in operations: [Operation], selectedTag: Tag?) -> [ExpenseBreakdownSlice] {
         var totals: [String: (slice: ExpenseBreakdownSlice, amount: Decimal)] = [:]
-        for operation in operations where operation.isDebit {
+        for operation in operations where operation.isDebit && operation.isSavings == false {
             let amount = operation.debit ?? 0
             let slices = slices(for: operation, selectedTag: selectedTag)
             let share = slices.isEmpty ? amount : amount / Decimal(slices.count)
@@ -34,6 +34,31 @@ enum ExpenseChartsCalculator {
             .map { ExpenseBreakdownSlice(id: $0.slice.id, label: $0.slice.label, colorHex: $0.slice.colorHex, symbolName: $0.slice.symbolName, amount: $0.amount) }
             .filter { $0.amount > 0 }
             .sorted { $0.amount > $1.amount }
+    }
+
+    @MainActor
+    static func transactionBreakdown(in operations: [Operation], tag: Tag) -> [ExpenseBreakdownSlice] {
+        let expenses = operations
+            .filter { $0.isDebit && $0.isSavings == false }
+            .sorted { ($0.debit ?? 0) > ($1.debit ?? 0) }
+        return expenses.enumerated().map { index, operation in
+            let label = operation.displayLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+            return ExpenseBreakdownSlice(
+                id: String(describing: operation.persistentModelID),
+                label: label.isEmpty ? operation.originalLabel : label,
+                colorHex: shade(of: tag.colorHex, index: index, count: expenses.count),
+                symbolName: tag.symbolName,
+                amount: operation.debit ?? 0,
+                detail: operation.effectDate.formatted(date: .abbreviated, time: .omitted)
+            )
+        }
+    }
+
+    private static func shade(of hex: String, index: Int, count: Int) -> String {
+        let rgb = ColorHex.rgb(from: hex)
+        let t = count > 1 ? 0.6 * Double(index) / Double(count - 1) : 0
+        func mix(_ c: Double) -> Int { Int(((c + (1 - c) * t) * 255).rounded()) }
+        return String(format: "#%02X%02X%02X", mix(rgb.red), mix(rgb.green), mix(rgb.blue))
     }
 
     @MainActor
